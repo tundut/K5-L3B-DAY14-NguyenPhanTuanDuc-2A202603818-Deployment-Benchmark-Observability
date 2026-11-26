@@ -125,7 +125,7 @@ Content-Type: application/json
 
 ### Exercise 3.1 / 3.2: Deploy Agent Part 6 & So sánh `railway.toml` vs `render.yaml`
 
-- **Public URL:** Xem chi tiết cấu hình, lệnh kiểm tra và ảnh chụp trong [DEPLOYMENT.md](DEPLOYMENT.md) *(cập nhật URL public sau khi kết nối tài khoản Railway/Render và deploy thư mục `06-lab-complete/`)*.
+- **Public URL (Render):** https://day14-production-agent-o26m.onrender.com (chi tiết cấu hình, 4 lệnh tự kiểm tra và ảnh chụp xem trong [DEPLOYMENT.md](DEPLOYMENT.md)).
 
 **So sánh `railway.toml` và `render.yaml`:**
 

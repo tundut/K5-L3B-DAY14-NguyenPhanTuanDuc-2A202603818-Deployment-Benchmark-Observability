@@ -1,9 +1,7 @@
 # Deployment Information
 
 ## Public URL
-> **TODO:** Thay bằng URL Render của bạn sau khi deploy xong (dạng `https://day14-production-agent.onrender.com`).
-
-`https://<your-service>.onrender.com`
+https://day14-production-agent-o26m.onrender.com
 
 ## Platform
 Render (Web Service `runtime: docker` + Render Key Value / Redis, cấu hình trong `06-lab-complete/render.yaml`).
@@ -13,7 +11,7 @@ Render (Web Service `runtime: docker` + Render Key Value / Redis, cấu hình tr
 Đặt `BASE` là URL public của Render và `AGENT_API_KEY` là key đã đặt trong Environment Variables trên Render Dashboard:
 
 ```bash
-export BASE="https://<your-service>.onrender.com"
+export BASE="https://day14-production-agent-o26m.onrender.com"
 export AGENT_API_KEY="<your-key>"
 
 # 1. Liveness check (Expected: 200)
