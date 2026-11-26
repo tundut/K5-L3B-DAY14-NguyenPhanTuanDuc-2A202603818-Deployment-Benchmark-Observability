@@ -1,32 +1,19 @@
 # Deployment Information
 
 ## Public URL
-> **TODO (bước cuối trên tài khoản cloud cá nhân):** Deploy thư mục `06-lab-complete/` lên Railway hoặc Render, gắn Redis add-on và thay URL public của bạn vào đây.
+> **TODO:** Thay bằng URL Render của bạn sau khi deploy xong (dạng `https://day14-production-agent.onrender.com`).
 
-`https://<your-agent-service>.up.railway.app`
+`https://<your-service>.onrender.com`
 
 ## Platform
-Railway (hoặc Render — cả `06-lab-complete/railway.toml` và `06-lab-complete/render.yaml` đã được cấu hình sẵn và đạt `PASS 12/12`).
-
-## Hướng dẫn Deploy nhanh (Railway)
-
-```bash
-cd 06-lab-complete
-npm i -g @railway/cli
-railway login
-railway init
-# Tạo Redis database trên Railway Dashboard và copy REDIS_URL
-railway variables set ENVIRONMENT=production AGENT_API_KEY=<your-strong-key> REDIS_URL=<railway-redis-url> RATE_LIMIT_PER_MINUTE=10 DAILY_BUDGET_USD=1.0
-railway up
-railway domain
-```
+Render (Web Service `runtime: docker` + Render Key Value / Redis, cấu hình trong `06-lab-complete/render.yaml`).
 
 ## Test Commands (4 lệnh tự kiểm tra CP6)
 
-Đặt `BASE` là URL public và `AGENT_API_KEY` là key đã cấu hình trên nền tảng:
+Đặt `BASE` là URL public của Render và `AGENT_API_KEY` là key đã đặt trong Environment Variables trên Render Dashboard:
 
 ```bash
-export BASE="https://<your-agent-service>.up.railway.app"
+export BASE="https://<your-service>.onrender.com"
 export AGENT_API_KEY="<your-key>"
 
 # 1. Liveness check (Expected: 200)
@@ -47,17 +34,17 @@ curl -sS -o /dev/null -w '%{http_code}\n' -X POST "$BASE/ask" \
   -d '{"question":"Hello"}'
 ```
 
-## Environment Variables Set (trên nền tảng, không commit vào Git)
-- `PORT` (nền tảng tự inject, Dockerfile lắng nghe `${PORT:-8000}`)
+## Environment Variables Set (trên Render Dashboard, không commit vào Git)
+- `PORT` (Render tự inject, Dockerfile lắng nghe `${PORT:-8000}`)
 - `ENVIRONMENT=production`
-- `REDIS_URL` (trỏ tới Redis service trên cloud)
-- `AGENT_API_KEY` (khởi tạo trực tiếp trên Dashboard / CLI)
+- `REDIS_URL` (Internal Connection String từ Render Key Value)
+- `AGENT_API_KEY` (khởi tạo trực tiếp trên Render Dashboard)
 - `RATE_LIMIT_PER_MINUTE=10`
 - `DAILY_BUDGET_USD=1.0`
 - `MONTHLY_BUDGET_USD=10.0`
 - `LOG_LEVEL=INFO`
 
 ## Screenshots
-- [Deployment dashboard](screenshots/dashboard.png) *(chụp sau khi deploy trên Railway/Render)*
-- [Service running](screenshots/running.png) *(chụp log/status service đang chạy)*
-- [Test results](screenshots/test.png) *(chụp kết quả 4 lệnh curl trả 200 / 200 / 401 / 200)*
+- [Deployment dashboard](screenshots/dashboard.png)
+- [Service running](screenshots/running.png)
+- [Test results](screenshots/test.png)
